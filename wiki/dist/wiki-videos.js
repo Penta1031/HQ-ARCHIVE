@@ -19,13 +19,15 @@ window.WIKI_VIDEOS=(()=>{
     if(node.id==='seunghyub')return videos.filter(video=>video.channel_title==='승협이');
     return videos.filter(video=>(video.categories||[]).some(tag=>terms.includes(compact(tag))));
   }
+  // Reviewed links whose original video sits in another program than the archived category.
+  const crossCategoryBases=new Set(['user_confirmed_broadcast','pre_channel_explicit_program_header_and_episode_date','reviewed_cross_program_live']);
   function forRecord(row){
     if(!index)return null;
     const signatureNow=row.archiveSignature||JSON.stringify([row.title,row.occurred_on,row.main_category,row.sub_category]);
     // A user-confirmed episode applies only to these exact archived records.
     // It links the original category without reclassifying the source record.
     const confirmed=links[row.id];
-    if(confirmed?.basis==='user_confirmed_broadcast'&&confirmed.signature===signatureNow&&index.byId.has(confirmed.videoId))return confirmed.videoId;
+    if(crossCategoryBases.has(confirmed?.basis)&&confirmed.signature===signatureNow&&index.byId.has(confirmed.videoId))return confirmed.videoId;
     if(!index.eligible(row))return null;
     const blocked=new Set([official.blocks?.[row.id],vlive.blocks?.[row.id]].filter(block=>block&&(!block.signature||block.signature===signatureNow)).flatMap(block=>block.videoIds));
     const accepted=id=>!blocked.has(id)&&index.accepts(row,index.byId.get(id));
