@@ -1,4 +1,5 @@
 import "./globals.css";
+import LaunchPopup from "../components/launch-popup/LaunchPopup";
 
 export const metadata = {
   title: "HQ ARCHIVE",
@@ -8,7 +9,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>{children}<LaunchPopup /></body>
     </html>
   );
 }
