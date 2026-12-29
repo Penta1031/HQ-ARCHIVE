@@ -1,3 +1,18 @@
 {
-  "outputDirectory": "out"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "mkdir -p site-link && echo ok > site-link/linked.txt",
+  "outputDirectory": "site-link",
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "https://test-archive.vercel.app/"
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://test-archive.vercel.app/:path*"
+    }
+  ]
 }

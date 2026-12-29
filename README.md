@@ -1,5 +1,7 @@
 # HQ ARCHIVE
 
+> 2026-12-29부터 https://hq-archive.vercel.app 은 새 아카이브(`Penta1031/test-archive`)를 보여줍니다. 이 저장소의 `vercel.json`이 모든 주소를 test-archive로 연결하므로, 화면 수정은 test-archive에서 합니다. 이전 버전은 `backup/old-archive-2026-12-29` 브랜치에 있고, 그 브랜치의 `vercel.json`으로 되돌리면 옛 아카이브가 다시 나옵니다. `wiki/`는 그대로 여기서 배포합니다.
+
 흩어져 있던 팬 아카이브, 추천 영상, N년 전 오늘을 하나로 모은 모바일 웹앱입니다.
 
 ## 미리보기
